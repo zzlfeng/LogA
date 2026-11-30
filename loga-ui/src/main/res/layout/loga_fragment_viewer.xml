@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F6F7"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <!-- Top Action & Tab Bar (horizontally scrollable for phone screens) -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/loga_btn_tab_app_logs"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="运行日志"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/loga_btn_tab_crash_records"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="崩溃记录"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/loga_cb_verbose_log"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="详细日志(30m)"
+                android:textColor="#333333"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/loga_btn_refresh_logs"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:minWidth="56dp"
+                android:text="刷新"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/loga_btn_export_logs"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="6dp"
+                android:minWidth="64dp"
+                android:text="导出Zip"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/loga_btn_upload_logs"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="6dp"
+                android:minWidth="56dp"
+                android:text="上传"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/loga_btn_delete_current_log"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="6dp"
+                android:minWidth="56dp"
+                android:text="删除"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/loga_btn_clear_all_logs"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="6dp"
+                android:minWidth="56dp"
+                android:text="清空"
+                android:textColor="#E75B52"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- App Logs Section -->
+    <LinearLayout
+        android:id="@+id/loga_layout_app_logs_section"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Filter Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/loga_bg_card"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fillViewport="true"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <Spinner
+                        android:id="@+id/loga_spinner_log_files"
+                        android:layout_width="210dp"
+                        android:layout_height="36dp" />
+
+                    <CheckBox
+                        android:id="@+id/loga_cb_level_v"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:checked="true"
+                        android:text="V"
+                        android:textSize="12sp" />
+
+                    <CheckBox
+                        android:id="@+id/loga_cb_level_d"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:checked="true"
+                        android:text="D"
+                        android:textSize="12sp" />
+
+                    <CheckBox
+                        android:id="@+id/loga_cb_level_i"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:checked="true"
+                        android:text="I"
+                        android:textSize="12sp" />
+
+                    <CheckBox
+                        android:id="@+id/loga_cb_level_w"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:checked="true"
+                        android:text="W"
+                        android:textSize="12sp" />
+
+                    <CheckBox
+                        android:id="@+id/loga_cb_level_e"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:checked="true"
+                        android:text="E"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/loga_et_tag_filter"
+                    android:layout_width="120dp"
+                    android:layout_height="36dp"
+                    android:background="#F0F2F5"
+                    android:hint="Tag过滤"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:textColor="#333333"
+                    android:textSize="12sp" />
+
+                <EditText
+                    android:id="@+id/loga_et_keyword_search"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="#F0F2F5"
+                    android:hint="搜索关键词（忽略大小写，300ms防抖）"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:textColor="#333333"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Stats & Load More bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/loga_tv_log_count_summary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="#666666"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/loga_btn_load_more_logs"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="加载更多 (前5000条)"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/loga_rv_log_entries"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
+            android:layout_weight="1"
+            android:background="@drawable/loga_bg_card"
+            android:scrollbars="vertical" />
+    </LinearLayout>
+
+    <!-- Crash Records Section -->
+    <LinearLayout
+        android:id="@+id/loga_layout_crash_records_section"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/loga_tv_crash_empty_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="暂无本地崩溃或异常退出记录"
+            android:textColor="#888888"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/loga_rv_crash_records"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbars="vertical" />
+    </LinearLayout>
+
+</LinearLayout>
